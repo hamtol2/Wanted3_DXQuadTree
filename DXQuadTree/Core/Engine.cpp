@@ -1,6 +1,5 @@
 #include "Engine.h"
 #include "Window.h"
-#include <d3dcompiler.h>
 #include "Shader/Shader.h"
 #include "Render/TriangleMesh.h"
 

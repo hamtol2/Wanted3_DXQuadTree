@@ -6,6 +6,8 @@
 #include <dxgi.h>
 
 class Window;
+class Shader;
+class Mesh;
 class Engine
 {
 public:
@@ -45,8 +47,8 @@ private:
 	ID3D11RenderTargetView* renderTargetView = nullptr;
 	D3D11_VIEWPORT viewport = { };
 
-	class Shader* shader = nullptr;
-	class TriangleMesh* mesh = nullptr;
+	Shader* shader = nullptr;
+	Mesh* mesh = nullptr;
 
 	static Engine* instance;
 };

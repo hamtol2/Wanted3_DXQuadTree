@@ -2,7 +2,7 @@
 #include "Engine.h"
 
 Mesh::Mesh(void* vertices, uint32 stride, uint32 vertexCount, void* indices, uint32 indexCount)
-	: vertexCount(vertexCount), indexCount(indexCount)
+	: vertexCount(vertexCount), stride(stride), indexCount(indexCount)
 {
 	D3D11_BUFFER_DESC vertexBufferDesc = {};
 	vertexBufferDesc.ByteWidth = stride * vertexCount;
@@ -45,11 +45,12 @@ Mesh::Mesh(void* vertices, uint32 stride, uint32 vertexCount, void* indices, uin
 
 Mesh::~Mesh()
 {
+	SafeRelease(vertexBuffer);
+	SafeRelease(indexBuffer);
 }
 
 void Mesh::Draw()
 {
-	uint32 stride = sizeof(float) * 3;
 	uint32 offset = 0;
 	Engine::Get().GetContext()->IASetVertexBuffers(0, 1, &vertexBuffer, &stride, &offset);
 	Engine::Get().GetContext()->IASetIndexBuffer(indexBuffer, DXGI_FORMAT_R32_UINT, 0);
