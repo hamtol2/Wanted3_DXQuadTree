@@ -1,6 +1,10 @@
-// Ã¢ »ý¼º.
 #include <Windows.h>
 #include "Engine.h"
+#include "Level/TriangleDemoLevel.h"
+
+#define _CRTDBG_MAP_ALLOC
+#include <stdlib.h>
+#include <crtdbg.h>
 
 int WINAPI WinMain(
     _In_ HINSTANCE hInstance,
@@ -8,6 +12,9 @@ int WINAPI WinMain(
     _In_ LPSTR lpCmdLine,
     _In_ int nShowCmd)
 {
+    _CrtSetDbgFlag(_CRTDBG_ALLOC_MEM_DF | _CRTDBG_LEAK_CHECK_DF);
+
 	Engine engine(1280, 800, hInstance);
+    engine.AddLevel(new TriangleDemoLevel());
     engine.Run();
 }

@@ -8,6 +8,7 @@
 class Window;
 class Shader;
 class Mesh;
+class Level;
 class Engine
 {
 public:
@@ -15,6 +16,8 @@ public:
 	~Engine();
 
 	void Run();
+
+	void AddLevel(Level* newLevel);
 
 	static Engine& Get();
 
@@ -32,6 +35,8 @@ private:
 	void DrawScene();
 	void EndScene();
 
+	void ProcessLevelTransition();
+
 private:
 	static LRESULT WindowProcedure(HWND window, UINT message, WPARAM wparam, LPARAM lparam);
 
@@ -47,8 +52,10 @@ private:
 	ID3D11RenderTargetView* renderTargetView = nullptr;
 	D3D11_VIEWPORT viewport = { };
 
-	Shader* shader = nullptr;
-	Mesh* mesh = nullptr;
+	//Shader* shader = nullptr;
+	//Mesh* mesh = nullptr;
+	Level* mainLevel = nullptr;
+	Level* changeRequestedLevel = nullptr;
 
 	static Engine* instance;
 };

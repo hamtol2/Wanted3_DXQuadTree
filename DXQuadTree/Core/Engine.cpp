@@ -1,7 +1,6 @@
 #include "Engine.h"
 #include "Window.h"
-#include "Shader/Shader.h"
-#include "Render/TriangleMesh.h"
+#include "Level/Level.h"
 
 Engine* Engine::instance = nullptr;
 
@@ -134,15 +133,16 @@ Engine::Engine(uint32 width, uint32 height, HINSTANCE hInstance)
 
 	context->RSSetViewports(1, &viewport);
 
-	mesh = new TriangleMesh();
-	shader = new Shader(L"HLSLShader/Default");
+	//mesh = new TriangleMesh();
+	//shader = new Shader(L"HLSLShader/Default");
 }
 
 Engine::~Engine()
 {
 	SafeDelete(window);
-	SafeDelete(shader);
-	SafeDelete(mesh);
+	SafeDelete(mainLevel);
+	//SafeDelete(shader);
+	//SafeDelete(mesh);
 
 	SafeRelease(device);
 	SafeRelease(renderTargetView);
@@ -182,9 +182,21 @@ void Engine::Run()
 			{
 				Update(deltaTime);
 				Render();
+
+				if (mainLevel)
+				{
+					mainLevel->ProcessAddAndDeleteActor();
+				}
+
+				ProcessLevelTransition();
 			}
 		}
 	}
+}
+
+void Engine::AddLevel(Level* newLevel)
+{
+	changeRequestedLevel = newLevel;
 }
 
 Engine& Engine::Get()
@@ -199,6 +211,10 @@ void Engine::ProcessInput()
 void Engine::Update(float deltaTime)
 {
 	// 장면 업데이트.
+	if (mainLevel)
+	{
+		mainLevel->Update(deltaTime);
+	}
 }
 
 void Engine::Render()
@@ -224,12 +240,30 @@ void Engine::BeginScene(float* backgroundColor)
 
 void Engine::DrawScene()
 {
-	shader->Bind();
-	mesh->Draw();
+	//shader->Bind();
+	//mesh->Draw();
+	if (mainLevel)
+	{
+		mainLevel->Draw();
+	}
 }
 
 void Engine::EndScene()
 {
 	// Swap Chain.
 	swapChain->Present(0, 0);
+}
+
+void Engine::ProcessLevelTransition()
+{
+	if (changeRequestedLevel)
+	{
+		if (mainLevel)
+		{
+			SafeDelete(mainLevel);
+		}
+
+		mainLevel = changeRequestedLevel;
+		changeRequestedLevel = nullptr;
+	}
 }
